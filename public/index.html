@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>가짜 예술가</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 홈 화면 -->
+  <div id="screen-home" class="screen active">
+    <div class="container">
+      <h1 class="title">가짜 예술가<br><span class="subtitle">뉴욕에 가다</span></h1>
+      <p class="desc">출제자 없이 플레이하는 온라인 버전</p>
+      <input type="text" id="input-name" placeholder="닉네임 입력" maxlength="8" autocomplete="off">
+      <button id="btn-create" class="btn btn-primary">방 만들기</button>
+      <div class="divider">또는</div>
+      <input type="text" id="input-code" placeholder="방 코드 입력" maxlength="4" autocomplete="off">
+      <button id="btn-join" class="btn btn-secondary">참가하기</button>
+    </div>
+  </div>
+
+  <!-- 로비 -->
+  <div id="screen-lobby" class="screen">
+    <div class="container">
+      <h2>대기실</h2>
+      <div class="room-code">방 코드: <strong id="display-code"></strong></div>
+      <p class="player-count">참가자 (<span id="player-count">0</span>명)</p>
+      <ul id="player-list"></ul>
+      <div id="category-select" class="category-select" style="display:none;">
+        <p class="category-label">카테고리 선택</p>
+        <div id="category-buttons" class="category-buttons"></div>
+      </div>
+      <button id="btn-start" class="btn btn-primary" style="display:none;">게임 시작</button>
+      <p id="lobby-msg" class="info-msg">방장이 게임을 시작할 때까지 대기 중...</p>
+    </div>
+  </div>
+
+  <!-- 역할 확인 -->
+  <div id="screen-role" class="screen">
+    <div class="container">
+      <h2>당신의 역할</h2>
+      <div id="role-card" class="role-card">
+        <div id="role-tap-msg" class="tap-msg">탭하여 확인</div>
+        <div id="role-content" class="role-content hidden">
+          <div id="role-icon" class="role-icon"></div>
+          <div id="role-category" class="role-category"></div>
+          <div id="role-topic" class="role-topic"></div>
+          <div id="role-label" class="role-label"></div>
+        </div>
+      </div>
+      <p class="info-msg">모두 확인 후 종이에 그림을 그리세요!<br>한 사람당 한 획씩 돌아가며 그립니다.</p>
+      <button id="btn-vote" class="btn btn-primary">투표하기</button>
+    </div>
+  </div>
+
+  <!-- 투표 -->
+  <div id="screen-vote" class="screen">
+    <div class="container">
+      <h2>누가 가짜일까?</h2>
+      <p class="info-msg">가짜 예술가라고 생각하는 사람을 선택하세요</p>
+      <div id="vote-list" class="vote-list"></div>
+      <div id="vote-waiting" class="info-msg hidden">투표 대기 중... (<span id="vote-count">0</span>/<span id="vote-total">0</span>)</div>
+    </div>
+  </div>
+
+  <!-- 결과 -->
+  <div id="screen-result" class="screen">
+    <div class="container">
+      <h2 id="result-title"></h2>
+      <div id="result-card" class="result-card">
+        <p>가짜 예술가: <strong id="result-fake"></strong></p>
+        <p>카테고리: <strong id="result-category"></strong></p>
+        <p>주제: <strong id="result-topic"></strong></p>
+      </div>
+      <h3>투표 결과</h3>
+      <div id="vote-results"></div>
+      <button id="btn-restart" class="btn btn-primary" style="display:none;">다시 하기</button>
+      <button id="btn-home" class="btn btn-secondary">홈으로</button>
+    </div>
+  </div>
+
+  <!-- 토스트 -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
